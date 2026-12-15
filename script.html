@@ -1,0 +1,128 @@
+<html>
+    <style>
+        body{
+        text-align:center;
+        font-family:Arial;
+        background-color:lightgoldenrodyellow;
+        margin-top:20px;
+        }
+        #welcomepage img{
+            width:750px;
+            height:350px;
+            object-fit:contain;
+        }
+        #welcomepage button{
+            padding:15px 40px ;
+            cursor:pointer;
+            font-weight:bold;
+            font-size:25px;
+            border-radius: 50px;
+        }
+        #welcomepage {
+            padding-top:0px;
+        }
+        #welcomepage h1{
+            font-style:italic;
+            font-size:85px;
+            margin-top:0;
+            margin-bottom:20px;
+        }
+        img{
+            padding-top:50px;
+            width:300px;                                                             
+            height:300px;
+        }
+        h1{
+            color:black;
+            margin-top:50px;
+        }
+        input{
+            padding:10px;
+        }
+        button{
+            padding:20px;
+            background-color:black;
+            color:pink;
+            border:none;
+            cursor:pointer;
+            border-width:5px;
+        }
+        input{
+            width:300px;
+            height:58px;
+            font-size:15px;
+        }
+        #gamepage {
+            display:none;
+        }
+
+    </style>
+    <body>
+        <div id = "welcomepage">
+            <h1>welcome!</h1>
+            <p><img src = "https://www.teachwithict.com/uploads/5/5/8/2/5582303/guess-the-number.png"></p>
+            <h3>Number Guessing Game</h3>
+            <h5>Think smart,guess right and have fun!</h5>
+            <button onclick="startGame()">Start Game</button>
+        </div>
+        <div id = 'gamepage'>
+        <h1>Number-Guessing-Game</h1>
+        <p><img  src="https://play-lh.googleusercontent.com/Ud24UigX7HQG_AhBCnChWFsuXAVXCScGPA1CUa2O6Q7oq6w31xpP3A_24hVqZvOvQWE"></p>
+        <p>Guess a number from 1 to 10</p>
+        <input type="number" name = "number" placeholder="Enter a number" id="guess">
+        <button onclick="checkGuess()">GUESS!</button>
+        <button onclick="playAgain()">PLAY AGAIN</button>    
+        <p id = 'demo'></p>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+            <script>
+            let random;
+            //start Game
+            function startGame()
+            {
+                document.getElementById("welcomepage").style.display="none";
+                document.getElementById("gamepage").style.display="block";
+                random=Math.floor(Math.random()*10)+1;
+            }
+            //playgame
+            random = Math.floor(Math.random()*10) +1;
+            function playAgain(){
+                random= Math.floor(Math.random()*10) +1;
+                document.getElementById("guess").value="";
+                document.getElementById("demo").innerHTML="";
+            }
+            function checkGuess(){
+                let input = document.getElementById('guess').value;
+                let num = Number(input);
+                if (input == "")
+                {
+                document.getElementById('demo').innerHTML="⚠️Please enter a number!";
+                }
+                else if (num == random){
+                document.getElementById('demo').innerHTML="Congratulations!🎉,You guess the correct number!⭐";
+                confetti(
+                    {
+                        particleCount:500,
+                        spread:80,
+                        origin: {y:0.6}
+                    }
+                )
+                }
+                else if (num < 1 || num > 10)
+                {
+                document.getElementById('demo').innerHTML="Enter a number between 1 and 10";
+                }
+                else if(num > random){
+                    document.getElementById('demo').innerHTML="Your guess is too high!";
+                }
+                else if(num < random)
+                {
+                    document.getElementById('demo').innerHTML="Your guess is too low";
+                }
+                else{
+                document.getElementById('demo').innerHTML="opps!😓,Your guess is wrong";
+                }
+        }
+        </script>
+    </body>
+</html>
